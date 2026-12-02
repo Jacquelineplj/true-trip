@@ -1,13 +1,50 @@
 // Service worker: proxies requests from the content script to the local TrueTrip server
 // (a content script on https://booking.com cannot fetch http://localhost directly: mixed content).
 const DEFAULT_SERVER = 'http://localhost:8787';
+const LOOPBACK_SERVER = 'http://127.0.0.1:8787';
+const NATIVE_HOST = 'com.truetrip.launcher';
+let pendingStartup;
 
 async function serverUrl() {
   const { serverUrl } = await chrome.storage.sync.get({ serverUrl: DEFAULT_SERVER });
-  return (serverUrl || DEFAULT_SERVER).replace(/\/$/, '');
+  const base = (serverUrl || DEFAULT_SERVER).replace(/\/$/, '');
+  return base === DEFAULT_SERVER ? LOOPBACK_SERVER : base;
 }
 
-chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
+function bookingSearch(sender) {
+  if (!sender.url || sender.frameId !== 0) return false;
+  const url = new URL(sender.url);
+  return url.protocol === 'https:' && (url.hostname === 'booking.com' || url.hostname.endsWith('.booking.com')) &&
+    url.pathname.startsWith('/searchresults');
+}
+
+function startLocalServer() {
+  pendingStartup ??= chrome.runtime.sendNativeMessage(NATIVE_HOST, { type: 'start' })
+    .catch(error => {
+      if (/native messaging host not found/i.test(error.message)) {
+        throw new Error('Set up automatic startup once with npm run setup:booking -- EXTENSION_ID, then reload TrueTrip.');
+      }
+      throw error;
+    })
+    .then(reply => {
+      if (!reply?.ok) throw new Error(reply?.error ?? 'TrueTrip launcher did not respond.');
+    })
+    .finally(() => { pendingStartup = null; });
+  return pendingStartup;
+}
+
+async function health(base, sender) {
+  const check = timeout => fetch(`${base}/health`, { signal: AbortSignal.timeout(timeout) });
+  try {
+    return await check(5000);
+  } catch (error) {
+    if (base !== LOOPBACK_SERVER || !bookingSearch(sender)) throw error;
+    await startLocalServer();
+    return check(2000);
+  }
+}
+
+chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   (async () => {
     let base=DEFAULT_SERVER;
     try {
@@ -29,12 +66,13 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
         sendResponse({ok:true,data:{html:await r.text(),url:r.url}});return;
       }
       if (msg.type === 'health') {
-        const r = await fetch(`${base}/health`,{signal:AbortSignal.timeout(5000)});
+        const r = await health(base, sender);
         sendResponse({ ok: r.ok, data: await r.json() });
         return;
       }
-      if (msg.type === 'enrich-one' || msg.type === 'notes' || msg.type === 'reprice' || msg.type === 'hotel-taxes' || msg.type === 'hotel-research' || msg.type === 'page-load') {
-        const r = await fetch(`${base}/${msg.type}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(msg.payload),signal:AbortSignal.timeout(['notes','reprice'].includes(msg.type)?8000:170000) });
+      if (['enrich-one','notes','reprice','hotel-taxes','hotel-research','page-load','chat'].includes(msg.type)) {
+        const timeout=msg.type==='chat'?55000:['notes','reprice'].includes(msg.type)?8000:170000;
+        const r = await fetch(`${base}/${msg.type}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(msg.payload),signal:AbortSignal.timeout(timeout) });
         const data = await r.json();
         sendResponse({ ok: r.ok, data });
         return;

@@ -45,7 +45,11 @@
       if(rate)fee=Number(rate[1]);
       if(/(?:free|complimentary)\s+(?:(?:private|self|on[ -]site)\s+)*parking|parking\s+is\s+free/i.test(sentence)&&!/not free|no free|free.*(?:member|package|reservation.*required)/i.test(sentence))fee=0;
       if(fee==null||/€|£|CAD|CA\$|AUD|A\$/i.test(sentence))continue;
-      const type=fee===0?'free':/valet/i.test(sentence)?'valet':'self';
+      // One sentence can price both options ("self-parking is USD 58 per night ... and valet parking for USD 70"):
+      // the amount belongs to the option named just before it.
+      const before=rate?sentence.slice(0,sentence.indexOf(rate[1],rate.index)):sentence;
+      const named=[...before.matchAll(/self[- ]?park|valet/gi)].at(-1)?.[0].toLowerCase();
+      const type=fee===0?'free':named?(named.startsWith('valet')?'valet':'self'):/valet/i.test(sentence)?'valet':'self';
       candidates.push({claim:{parking_fee_per_night:fee,currency:'USD',parking_type:type,source_url:sourceUrl,source_quote:sentence.trim(),confidence:'high'},sourceUrl,fetchedAt:new Date().toISOString(),section,typeUnspecified:fee>0&&!/self|valet/i.test(sentence)});
     }
     return candidates.sort((a,b)=>a.claim.parking_fee_per_night-b.claim.parking_fee_per_night)[0]??null;
@@ -63,7 +67,8 @@
     const text = selector => clean(doc.querySelector(selector)?.textContent);
     let address = text('#showMap2 .hp_address_subtitle') || text('.hp_address_subtitle') || text('[data-testid="PropertyHeaderAddressDesktop-wrapper"]') || text('#hotel_address [itemprop="address"]') || null;
     const point = (lat, lon) => lat != null && lon != null && String(lat).trim() && String(lon).trim() && Number.isFinite(Number(lat)) && Number.isFinite(Number(lon)) && Math.abs(Number(lat)) <= 90 && Math.abs(Number(lon)) <= 180 ? {lat:Number(lat),lon:Number(lon)} : null;
-    const map = doc.querySelector('#hotel_address [data-atlas-latlng], #showMap2[data-atlas-latlng], #hotel_sidebar_static_map[data-atlas-latlng]');
+    // Live pages (checked 2026-12-01) put the hotel's own pin on the header map links; the older ids remain as fallbacks.
+    const map = doc.querySelector('#hotel_address [data-atlas-latlng], #showMap2[data-atlas-latlng], #hotel_sidebar_static_map[data-atlas-latlng], #map_trigger_header[data-atlas-latlng], #map_trigger_header_pin[data-atlas-latlng], [data-testid="PropertyHeaderAddressDesktop-wrapper"] [data-atlas-latlng]');
     const pair = map?.getAttribute('data-atlas-latlng')?.split(',');
     let location = point(pair?.[0], pair?.[1]);
     if(!location){

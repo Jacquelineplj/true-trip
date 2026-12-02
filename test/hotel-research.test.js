@@ -72,6 +72,39 @@ test('known paid parking without an amount gets one parking-only retry even with
   await p.findParkingFee({...hotel,allowDeepSearch:false});assert.equal(purposes.length,2);
  }finally{fs.rmSync(f.dir,{recursive:true,force:true});}
 });
+test('Booking private parking without a price triggers one official-first lookup with the property address',async()=>{
+ const name='Hampton Inn Boston Logan Airport';
+ const url='https://www.booking.com/hotel/us/hampton-inn-logan-air.html';
+ const address='230 Lee Burbank Highway, Boston, MA 02151';
+ const official='https://www.hilton.com/en/hotels/boslahx-hampton-boston-logan-airport/hotel-location/';
+ const purposes=[];
+ const f=fixture(async(prompt,options)=>{
+  const purpose=options.usageContext.purpose;
+  purposes.push(purpose);
+  if(purpose==='hotel_parking_address'){
+   return {...response,sources:[{url}],text:JSON.stringify({matched_name:name,address,address_source_url:url,
+    parking_fee_per_night:null,parking_type:'unknown',source_url:url,source_quote:'Private parking at the hotel'})};
+  }
+  assert.equal(options.maxToolCalls,1);
+  assert.ok(prompt.includes(name)&&prompt.includes(address));
+  assert.match(prompt,/official property information.*first/);
+  assert.doesNotMatch(prompt,/\$30|sid=private/);
+  return {...response,sources:[{url:official}],text:JSON.stringify({matched_name:name,currency:'USD',
+   parking_fee_per_night:30,parking_type:'self',source_url:official,source_quote:'Self-parking: $30.00 per day On-site'})};
+ });
+ try{
+  const p=await realProviders({ratingsCache:makeCache('ratings',{dir:f.dir}),research:f.research});
+  const property={name,city:'Boston',url:url+'?sid=private',address:'Boston',allowDeepSearch:false};
+  const result=await p.findParkingFee(property);
+  const card=parkingFromProvider(result);
+  assert.equal(result.recovery.strategy,'official-first');
+  assert.equal(card.status,'ok');
+  assert.equal(card.perNight,30);
+  assert.equal(card.sourceUrl,official);
+  await p.findParkingFee(property);
+  assert.deepEqual(purposes,['hotel_parking_address','hotel_parking_official']);
+ }finally{fs.rmSync(f.dir,{recursive:true,force:true});}
+});
 test('a surcharge quote triggers the parking-only retry even when the model labels parking free',async()=>{
  const purposes=[];
  const f=fixture(async(_prompt,o)=>{const ota=o.usageContext.purpose==='hotel_parking_ota';purposes.push(o.usageContext.purpose);return {...response,text:JSON.stringify({...claim,parking_fee_per_night:ota?55:null,parking_type:ota?'valet':'free',source_quote:ota?'Valet parking $55 per night':'Parking is available for a surcharge.'})};});

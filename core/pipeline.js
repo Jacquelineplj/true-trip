@@ -106,7 +106,8 @@ export async function enrichHotels({ context, hotels, settings }, providers, opt
 export function formatBlock(h, settings) {
   const lines = [];
   const p = h.parking;
-  if (p.status === 'estimated') lines.push(`Parking: default public-parking estimate $${p.perNight}/night x ${h.nights} = $${Math.round(p.perNight*h.nights*100)/100} (no usable nearby public parking price found; not a quoted rate)`);
+  if (p.estimate?.method === 'unverified-rate') lines.push(`Parking: $${p.perNight}/night (unverified; included in drive estimate; source: ${p.sourceUrl})`);
+  else if (p.status === 'estimated') lines.push(`Parking: default public-parking estimate $${p.perNight}/night x ${h.nights} = $${Math.round(p.perNight*h.nights*100)/100} (no usable nearby public parking price found; not a quoted rate)`);
   else if(p.type==='public'&&p.status==='ok')lines.push(`Parking: nearby public parking $${p.perNight}/night x ${h.nights} = $${p.perNight*h.nights} (${p.facility.name}, approx. ${p.facility.distanceM} m away; source: ${p.sourceUrl})`);
   else if (p.status === 'ok') lines.push(`Parking: $${p.perNight}/night x ${h.nights} = $${p.perNight * h.nights} (${p.type}; source: ${p.sourceUrl})`);
   else if (p.status === 'flagged') lines.push(`Parking: $${p.perNight}/night FLAGGED (${p.reason}; source: ${p.sourceUrl})`);
@@ -117,7 +118,11 @@ export function formatBlock(h, settings) {
   const g = h.ratings.google, t = h.ratings.tripadvisor;
   lines.push(`Ratings: Booking ${h.bookingScore ?? '?'}, Google ${g?.rating ?? 'n/a'}, Tripadvisor ${t?.rating ?? 'n/a'}${g?.source?.includes('llm') ? ' (ratings via LLM search, unverified)' : ''}`);
   const c = h.cost;
-  lines.push(c.total ? `True trip cost (${settings.mode}): about $${Math.round(c.total.mid)}${c.total.low !== c.total.high ? ` ($${Math.round(c.total.low)}-${Math.round(c.total.high)})` : ''}` : `True trip cost (${settings.mode}): incomplete (unknown: ${c.unknowns.join(', ')})`);
+  if (!c.total && c.beforeParking != null) {
+    lines.push('True trip cost (drive): $' + c.beforeParking.toFixed(2) + ' + unknown parking');
+  } else {
+    lines.push(c.total ? `True trip cost (${settings.mode}): about $${Math.round(c.total.mid)}${c.total.low !== c.total.high ? ` ($${Math.round(c.total.low)}-${Math.round(c.total.high)})` : ''}` : `True trip cost (${settings.mode}): incomplete (unknown: ${c.unknowns.join(', ')})`);
+  }
   if (h.overLimit.length) lines.push(`Over limit: ${h.overLimit.join('; ')}`);
   return lines;
 }

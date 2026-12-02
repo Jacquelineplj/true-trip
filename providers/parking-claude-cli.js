@@ -2,9 +2,11 @@
 // Legacy backend, used only when TRUETRIP_LLM_PROVIDER=claude-cli is explicitly selected.
 import { spawn } from 'node:child_process';
 
-export function runClaude(prompt, { model = process.env.TRUETRIP_CLAUDE_MODEL || 'sonnet', timeoutMs = 180000, maxTurns = 8 } = {}) {
+export function runClaude(prompt, { model = process.env.TRUETRIP_CLAUDE_MODEL || 'sonnet', timeoutMs = 180000, maxTurns = 8, webSearch = true, instructions } = {}) {
   return new Promise((resolve, reject) => {
-    const args = ['-p', prompt, '--output-format', 'json', '--tools', 'WebSearch,WebFetch', '--allowedTools', 'WebSearch,WebFetch', '--max-turns', String(maxTurns), '--model', model];
+    const tools = webSearch ? ['--tools', 'WebSearch,WebFetch', '--allowedTools', 'WebSearch,WebFetch'] : ['--tools', ''];
+    const system = instructions ? ['--append-system-prompt', instructions] : [];
+    const args = ['-p', prompt, ...system, '--output-format', 'json', ...tools, '--max-turns', String(maxTurns), '--model', model];
     const env = { ...process.env };
     delete env.CLAUDECODE; // allow nesting when launched from inside Claude Code
     const child = spawn('claude', args, { stdio: ['ignore', 'pipe', 'pipe'], env });

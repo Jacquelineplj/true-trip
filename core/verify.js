@@ -48,9 +48,9 @@ export function verifyParking(claim, evidence = undefined) {
   if (fee < 0 || fee > MAX_PLAUSIBLE_PER_NIGHT) return { status: 'flagged', ...base, perNight: fee, type, sourceUrl: url, quote, reason: 'implausible fee' };
   if (claim.currency && String(claim.currency).toUpperCase() !== 'USD') return { status: 'flagged', ...base, perNight: fee, type, sourceUrl: url, quote, reason: `non-USD fee (${claim.currency})` };
   if (!['self', 'valet', 'free'].includes(type)) return { status: 'flagged', ...base, perNight: fee, type, sourceUrl: url, quote, reason: 'unknown parking type' };
-  if (fee > 0 && (!quote || ![...quote.matchAll(/(?:\$|USD\s*)([\d,]+(?:\.\d+)?)|([\d,]+(?:\.\d+)?)\s*(?:USD|US\$)/gi)].some((m) => Number((m[1]??m[2]).replace(/,/g, '')) === fee))) return { status: 'flagged', ...base, perNight: fee, type, sourceUrl: url, quote, reason: 'quoted evidence does not state this fee' };
   if (quote && (/\b(?:I|we) (?:paid|parked|strongly recommend|recommend)\b/i.test(quote) || describesOffSiteParkingOnly(quote) || (['self','free'].includes(type) && /not (?:a )?hotel[ -]operated|off[ -]site|nearby public|adjacent (?:public )?garage/i.test(quote))))
     return {status:'flagged',...base,perNight:fee,type,sourceUrl:url,quote,reason:'quote describes a guest review or an off-site garage, not an on-site guest rate'};
+  if (fee > 0 && (!quote || ![...quote.matchAll(/(?:\$|USD\s*)([\d,]+(?:\.\d+)?)|([\d,]+(?:\.\d+)?)\s*(?:USD|US\$)/gi)].some((m) => Number((m[1]??m[2]).replace(/,/g, '')) === fee))) return { status: 'flagged', ...base, perNight: fee, type, sourceUrl: url, quote, reason: 'quoted evidence does not state this fee' };
   if (claim.confidence === 'low') return { status: 'flagged', ...base, perNight: fee, type, sourceUrl: url, quote, reason: 'low-confidence claim; verify at source' };
   return { status: 'ok', perNight: fee, type, sourceUrl: url, quote,...(normalizedFreeParking?{normalizedFreeParking:true}:{}), reason: evidence?.status==='searched' ? 'GPT web search; not independently verified' : claim.confidence ? `confidence ${claim.confidence}` : 'ok' };
 }

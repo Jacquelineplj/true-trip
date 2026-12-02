@@ -19,6 +19,7 @@ test('tripCost reproduces the proposal example (drive)', () => {
 test('unknown parking is never treated as $0', () => {
   const c = tripCost({ room: 600, nights: 3, parkingPerNight: null, legs: [{ durationMin: 15 }] }, { mode: 'drive' });
   assert.equal(c.total, null);
+  assert.equal(c.beforeParking, 630);
   assert.ok(c.unknowns.includes('parking fee'));
 });
 
@@ -40,6 +41,31 @@ test('missing fare in ride mode is unknown', () => {
 test('sortByTrueCost puts unknowns last', () => {
   const items = [{ n: 'x', cost: { total: null } }, { n: 'y', cost: { total: { mid: 300 } } }, { n: 'z', cost: { total: { mid: 200 } } }];
   assert.deepEqual(sortByTrueCost(items).map((i) => i.n), ['z', 'y', 'x']);
+});
+
+test('an unquoted bargain is provisional until its parking quote crosses the nightly break-even', () => {
+  const hotel = (name, room, parking, tax = 0) => {
+    const cost = tripCost({room, tax, nights: 2, parkingPerNight: parking, legs: [{durationMin: 15}]});
+    return {name, room, parking: {status: parking == null ? 'unknown' : 'ok'}, cost, costDrive: cost};
+  };
+  const quote = hotel('Quoted', 300, 20);
+  const bargain = hotel('Bargain', 280, null);
+  const incomplete = hotel('Missing taxes too', 200, null, null);
+  const expensive = hotel('Expensive', 350, null);
+  const options = [quote, bargain, incomplete, expensive];
+  assert.deepEqual(sortByTrueCost(options).map(h => h.name), ['Bargain', 'Quoted', 'Expensive', 'Missing taxes too']);
+  const [note] = breakEvenNotes(options);
+  assert.equal(note.breakEvenPerNight, 30);
+  assert.deepEqual(note.hotels, ['Bargain', 'Quoted']);
+  assert.match(note.text, /^Parking could change the ranking:/);
+  const thresholdOptions = [quote, hotel('At cutoff', 190, null), hotel('Above cutoff', 189.99, null)];
+  assert.deepEqual(breakEvenNotes(thresholdOptions).map(n=>[n.hotels[0],n.breakEvenPerNight]),[['At cutoff',75]]);
+  assert.deepEqual(breakEvenNotes(options, {mode: 'ride'}), []);
+  for (const [fee, cheapest] of [[25, 'Bargain'], [35, 'Quoted']]) {
+    const updated = [quote, hotel('Bargain', 280, fee)];
+    assert.equal(sortByTrueCost(updated)[0].name, cheapest);
+    assert.ok(!breakEvenNotes(updated).some(n => n.type === 'parking-break-even'));
+  }
 });
 
 test('breakEvenNotes finds the price reversal and the mode break-even', () => {

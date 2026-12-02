@@ -36,3 +36,11 @@ test('real Booking concatenated paragraph text keeps parking separate from shutt
  const raw='Contact hotel after booking for more details.Please note, guests must be 21 years or older to check-in at this property.Parking is $10 per day and available only for in-house guests during their reservation.The airport, cruise port, and BCEC shuttle service is $10 per person.A deposit of $100 is required.';
  const p=parseParking(raw,url);assert.equal(p.claim.source_quote,ramada);assert.equal(p.claim.parking_fee_per_night,10);
 });
+
+test('a sentence that prices both self and valet parking labels the amount with its own option',()=>{
+ // Wyndham Boston Beacon Hill's Booking fine print, read live on 2026-12-01.
+ const p=parseParking('Please note that self-parking is available for USD 58 per night, in and out access, and valet parking - for USD 70 per night with in and out privileges.',url);
+ assert.equal(p.claim.parking_fee_per_night,58);assert.equal(p.claim.parking_type,'self');
+ assert.equal(parseParking('Valet parking costs USD 45 per day.',url).claim.parking_type,'valet');
+ assert.equal(parseParking('Valet parking is USD 60 per night; self-parking is not offered.',url).claim.parking_type,'valet');
+});

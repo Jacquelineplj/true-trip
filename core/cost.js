@@ -58,28 +58,55 @@ export function tripCost(h, settings = {}) {
     if (breakdown.rides == null) unknowns.push('ride fare');
   }
 
+  const beforeParking = s.mode === 'drive'
+    ? sum([breakdown.room, breakdown.tax, breakdown.fees, breakdown.timeCost])
+    : null;
   const fixed = sum([breakdown.room, breakdown.tax, breakdown.fees, breakdown.parking, breakdown.timeCost]);
   let total = null;
   if (fixed != null && breakdown.rides != null) {
     total = { low: round2(fixed + breakdown.rides.low), high: round2(fixed + breakdown.rides.high) };
     total.mid = round2((total.low + total.high) / 2);
   }
-  return { mode: s.mode, total, breakdown, unknowns: dedupe(unknowns), travelHours, days, nights: h.nights };
+  return { mode: s.mode, total, beforeParking, breakdown, unknowns: dedupe(unknowns), travelHours, days, nights: h.nights };
 }
 
 function num(x) { return x == null || Number.isNaN(Number(x)) ? null : Number(x); }
 function sum(xs) { let t = 0; for (const x of xs) { if (x == null) return null; t += x; } return round2(t); }
 function dedupe(xs) { return [...new Set(xs)]; }
 
-/** Sort key: known totals first (ascending by mid), unknowns last. */
+/** Use the amount before parking when parking is the only missing cost. */
 export function sortByTrueCost(items, getCost = (x) => x.cost) {
   return [...items].sort((a, b) => {
-    const ca = getCost(a)?.total?.mid, cb = getCost(b)?.total?.mid;
+    const aCost = getCost(a), bCost = getCost(b);
+    const ca = aCost?.total?.mid ?? aCost?.beforeParking;
+    const cb = bCost?.total?.mid ?? bCost?.beforeParking;
     if (ca == null && cb == null) return 0;
     if (ca == null) return 1;
     if (cb == null) return -1;
     return ca - cb;
   });
+}
+
+export function parkingComparison(items) {
+  const maxUsefulBreakEvenPerNight = 75;
+  const quoted = items.filter(h => h.parking?.status === 'ok' && h.costDrive?.total);
+  const benchmark = sortByTrueCost(quoted, h => h.costDrive)[0];
+  const unquoted = items.filter(h => h.parking && h.parking.status !== 'ok' && h.parking.estimate?.method !== 'unverified-rate' &&
+    Number.isFinite(h.costDrive?.beforeParking) && h.costDrive.nights > 0);
+  const contenders = unquoted
+    .filter(h => {
+      if (!benchmark) return false;
+      const gap = round2(benchmark.costDrive.total.mid - h.costDrive.beforeParking);
+      return gap >= 0 && gap <= maxUsefulBreakEvenPerNight * h.costDrive.nights;
+    })
+    .sort((a, b) => a.costDrive.beforeParking - b.costDrive.beforeParking)
+    .map(h => ({ id: h.id, name: h.name, beforeParking: h.costDrive.beforeParking,
+      breakEvenPerNight: round2(round2(benchmark.costDrive.total.mid - h.costDrive.beforeParking) / h.costDrive.nights) }));
+  return {
+    benchmark: benchmark ? { id: benchmark.id, name: benchmark.name, total: benchmark.costDrive.total.mid } : null,
+    contenders,
+    unquotedCount: unquoted.length,
+  };
 }
 
 /**
@@ -92,7 +119,22 @@ export function breakEvenNotes(items, settings = {}) {
   const notes = [];
   const primary = (it) => (s.mode === 'drive' ? it.costDrive : it.costRide);
   const alt = (it) => (s.mode === 'drive' ? it.costRide : it.costDrive);
-  const known = items.filter((it) => primary(it)?.total && it.room != null);
+  const known = items.filter((it) => primary(it)?.total && it.room != null &&
+    (s.mode !== 'drive' || !it.parking || it.parking.status === 'ok'));
+  if (s.mode === 'drive' && settings.parking !== false) {
+    const { benchmark, contenders, unquotedCount } = parkingComparison(items);
+    if (!benchmark && unquotedCount && items.length > 1) {
+      return [{ type: 'parking-unresolved', text: 'Too close to call: the comparison has no complete drive total with a quoted parking fee.' }];
+    }
+    if (contenders.length) {
+      const money = n => '$' + n.toFixed(2);
+      return contenders.map(h => ({
+        type: 'parking-break-even', hotelIds: [h.id, benchmark.id], hotels: [h.name, benchmark.name],
+        breakEvenPerNight: h.breakEvenPerNight,
+        text: `Parking could change the ranking: ${h.name} ties ${benchmark.name} at about ${money(h.breakEvenPerNight)}/night for parking. Below that rate, ${h.name} costs less. Above it, ${benchmark.name} costs less.`,
+      }));
+    }
+  }
   if (known.length < 2) return notes;
 
   const byRoom = [...known].sort((a, b) => a.room - b.room);
@@ -112,7 +154,7 @@ export function breakEvenNotes(items, settings = {}) {
 
   // Mode break-even for the top-2 by true cost: does the winner change if you switch car/no car?
   const [a, b] = byTrue;
-  if (alt(a)?.total && alt(b)?.total) {
+  if (alt(a)?.total && alt(b)?.total && (s.mode === 'drive' || ![a, b].some(h => h.parking && h.parking.status !== 'ok'))) {
     const altWinner = alt(a).total.mid <= alt(b).total.mid ? a : b;
     if (altWinner !== a) {
       notes.push({

@@ -1,0 +1,1925 @@
+{
+ "note": "Real chat snapshot captured from a live Booking.com results page (Boston, 2026-12-10 to 2026-12-11, 2 adults) by scripts/evaluate-live.mjs on 2026-12-01. Public listing data plus TrueTrip price cards; used by scripts/evaluate-chat.mjs.",
+ "context": {
+  "city": "Boston",
+  "checkin": "2026-12-10",
+  "checkout": "2026-12-11"
+ },
+ "settings": {
+  "anchors": [
+   "MIT Media Lab, 75 Amherst St, Cambridge MA",
+   "Boston Convention and Exhibition Center"
+  ],
+  "mode": "drive",
+  "timeValue": 20,
+  "roundTripsPerDay": 1,
+  "parking": true,
+  "ratings": false,
+  "deepSearch": false
+ },
+ "hotels": [
+  {
+   "key": "Hampton Inn Boston Logan Airport|/hotel/us/hampton-inn-logan-air.html",
+   "name": "Hampton Inn Boston Logan Airport",
+   "address": "Boston",
+   "distanceText": "3.9 miles from downtown",
+   "price": 100,
+   "priceWarning": null,
+   "currency": "USD",
+   "tax": null,
+   "bookingScore": 7.6,
+   "bookingReviews": 6968,
+   "facts": [
+    "Opens in new window",
+    "Show on map",
+    "Sustainability certification",
+    "King Room with Sofa Bed and Study - Non-Smoking",
+    "2 beds (1 king, 1 sofa bed)",
+    "Breakfast included",
+    "Per night",
+    "Price $100"
+   ],
+   "state": "priced",
+   "priceCard": {
+    "nights": 1,
+    "taxStatus": "complete",
+    "costDrive": {
+     "breakdown": {
+      "room": 100,
+      "tax": 11.7,
+      "fees": 0,
+      "travelHours": 0.8281666666666666,
+      "timeCost": 16.56,
+      "parking": 30,
+      "rides": {
+       "low": 0,
+       "high": 0
+      }
+     }
+    },
+    "costRide": {
+     "breakdown": {
+      "room": 100,
+      "tax": 11.7,
+      "fees": 0,
+      "travelHours": 0.8281666666666666,
+      "timeCost": 16.56,
+      "parking": 0,
+      "rides": {
+       "low": 88.44,
+       "high": 189.54
+      }
+     }
+    },
+    "parking": {
+     "status": "ok",
+     "type": "self",
+     "perNight": 30
+    },
+    "commute": [
+     {
+      "anchor": "MIT Media Lab, 75 Amherst St, Cambridge MA",
+      "durationMin": 13.776666666666667,
+      "estimated": false
+     },
+     {
+      "anchor": "Boston Convention and Exhibition Center",
+      "durationMin": 11.068333333333333,
+      "estimated": false
+     }
+    ],
+    "bookingScore": 7.6
+   },
+   "ref": "H1"
+  },
+  {
+   "key": "InterContinental Boston by IHG|/hotel/us/intercontinental-boston.html",
+   "name": "InterContinental Boston by IHG",
+   "address": "Downtown Boston, Boston",
+   "distanceText": "0.4 miles from downtown",
+   "price": 278,
+   "priceWarning": null,
+   "currency": "USD",
+   "tax": null,
+   "bookingScore": 8.9,
+   "bookingReviews": 908,
+   "facts": [
+    "Opens in new window",
+    "Show on map",
+    "Subway Access",
+    "Location",
+    "9.6",
+    "Classic Room",
+    "2 queen beds",
+    "Per night",
+    "Price $278"
+   ],
+   "state": "priced",
+   "priceCard": {
+    "nights": 1,
+    "taxStatus": "complete",
+    "costDrive": {
+     "breakdown": {
+      "room": 278,
+      "tax": 45.73,
+      "fees": 0,
+      "travelHours": 0.39711111111111114,
+      "timeCost": 7.94,
+      "parking": 65,
+      "rides": {
+       "low": 0,
+       "high": 0
+      }
+     }
+    },
+    "costRide": {
+     "breakdown": {
+      "room": 278,
+      "tax": 45.73,
+      "fees": 0,
+      "travelHours": 0.39711111111111114,
+      "timeCost": 7.94,
+      "parking": 0,
+      "rides": {
+       "low": 52.26,
+       "high": 111.98
+      }
+     }
+    },
+    "parking": {
+     "status": "ok",
+     "type": "valet",
+     "perNight": 65
+    },
+    "commute": [
+     {
+      "anchor": "MIT Media Lab, 75 Amherst St, Cambridge MA",
+      "durationMin": 7.569999999999999,
+      "estimated": false
+     },
+     {
+      "anchor": "Boston Convention and Exhibition Center",
+      "durationMin": 4.343333333333334,
+      "estimated": false
+     }
+    ],
+    "bookingScore": 8.9
+   },
+   "ref": "H2"
+  },
+  {
+   "key": "DoubleTree by Hilton Hotel Boston Bayside|/hotel/us/doubletree-club-bayside.html",
+   "name": "DoubleTree by Hilton Hotel Boston Bayside",
+   "address": "Dorchester, Boston",
+   "distanceText": "2.7 miles from downtown",
+   "price": 97,
+   "priceWarning": null,
+   "currency": "USD",
+   "tax": null,
+   "bookingScore": 7.9,
+   "bookingReviews": 1307,
+   "facts": [
+    "Opens in new window",
+    "Show on map",
+    "Sustainability certification",
+    "Deluxe King Room",
+    "1 king bed",
+    "Per night",
+    "Price $97"
+   ],
+   "state": "priced",
+   "priceCard": {
+    "nights": 1,
+    "taxStatus": "complete",
+    "costDrive": {
+     "breakdown": {
+      "room": 97,
+      "tax": 15.96,
+      "fees": 0,
+      "travelHours": 0.6615,
+      "timeCost": 13.23,
+      "parking": 27,
+      "rides": {
+       "low": 0,
+       "high": 0
+      }
+     }
+    },
+    "costRide": {
+     "breakdown": {
+      "room": 97,
+      "tax": 15.96,
+      "fees": 0,
+      "travelHours": 0.6615,
+      "timeCost": 13.23,
+      "parking": 0,
+      "rides": {
+       "low": 75.4,
+       "high": 161.52
+      }
+     }
+    },
+    "parking": {
+     "status": "ok",
+     "type": "self",
+     "perNight": 27
+    },
+    "commute": [
+     {
+      "anchor": "MIT Media Lab, 75 Amherst St, Cambridge MA",
+      "durationMin": 13.16,
+      "estimated": false
+     },
+     {
+      "anchor": "Boston Convention and Exhibition Center",
+      "durationMin": 6.6850000000000005,
+      "estimated": false
+     }
+    ],
+    "bookingScore": 7.9
+   },
+   "ref": "H3"
+  },
+  {
+   "key": "The Westin Copley Place, Boston|/hotel/us/westin-copley-place.html",
+   "name": "The Westin Copley Place, Boston",
+   "address": "Back Bay, Boston",
+   "distanceText": "1.2 miles from downtown",
+   "price": 304,
+   "priceWarning": null,
+   "currency": "USD",
+   "tax": null,
+   "bookingScore": 8.5,
+   "bookingReviews": 886,
+   "facts": [
+    "Opens in new window",
+    "Show on map",
+    "Subway Access",
+    "Sustainability certification",
+    "Location",
+    "9.5",
+    "Traditional Guest Room, Guest room, 2 Queen",
+    "2 queen beds",
+    "Free cancellation",
+    "No prepayment needed",
+    "– pay at the property",
+    "We have 5 left at this price",
+    "Per night",
+    "Price $304"
+   ],
+   "state": "priced",
+   "priceCard": {
+    "nights": 1,
+    "taxStatus": "complete",
+    "costDrive": {
+     "breakdown": {
+      "room": 304,
+      "tax": 50.01,
+      "fees": 0,
+      "travelHours": 0.4991666666666666,
+      "timeCost": 9.98,
+      "parking": 70,
+      "rides": {
+       "low": 0,
+       "high": 0
+      }
+     }
+    },
+    "costRide": {
+     "breakdown": {
+      "room": 304,
+      "tax": 50.01,
+      "fees": 0,
+      "travelHours": 0.4991666666666666,
+      "timeCost": 9.98,
+      "parking": 0,
+      "rides": {
+       "low": 55.24,
+       "high": 118.34
+      }
+     }
+    },
+    "parking": {
+     "status": "ok",
+     "type": "valet",
+     "perNight": 70
+    },
+    "commute": [
+     {
+      "anchor": "MIT Media Lab, 75 Amherst St, Cambridge MA",
+      "durationMin": 6.944999999999999,
+      "estimated": false
+     },
+     {
+      "anchor": "Boston Convention and Exhibition Center",
+      "durationMin": 8.03,
+      "estimated": false
+     }
+    ],
+    "bookingScore": 8.5
+   },
+   "ref": "H4"
+  },
+  {
+   "key": "Hilton Boston Logan Airport|/hotel/us/hilton-logan-airport.html",
+   "name": "Hilton Boston Logan Airport",
+   "address": "East Boston, Boston",
+   "distanceText": "1.9 miles from downtown",
+   "price": 269,
+   "priceWarning": null,
+   "currency": "USD",
+   "tax": null,
+   "bookingScore": 8.3,
+   "bookingReviews": 2422,
+   "facts": [
+    "Opens in new window",
+    "Show on map",
+    "Sustainability certification",
+    "Location",
+    "9.4",
+    "King Room with Roll-In Shower - Mobility/Hearing Accessible",
+    "1 king bed",
+    "Free cancellation",
+    "No prepayment needed",
+    "– pay at the property",
+    "Per night",
+    "Price $269"
+   ],
+   "state": "priced",
+   "priceCard": {
+    "nights": 1,
+    "taxStatus": "complete",
+    "costDrive": {
+     "breakdown": {
+      "room": 269,
+      "tax": 44.25,
+      "fees": 0,
+      "travelHours": 0.6664444444444444,
+      "timeCost": 13.33,
+      "parking": 58,
+      "rides": {
+       "low": 0,
+       "high": 0
+      }
+     }
+    },
+    "costRide": {
+     "breakdown": {
+      "room": 269,
+      "tax": 44.25,
+      "fees": 0,
+      "travelHours": 0.6664444444444444,
+      "timeCost": 13.33,
+      "parking": 0,
+      "rides": {
+       "low": 72.4,
+       "high": 155.14
+      }
+     }
+    },
+    "parking": {
+     "status": "ok",
+     "type": "self",
+     "perNight": 58
+    },
+    "commute": [
+     {
+      "anchor": "MIT Media Lab, 75 Amherst St, Cambridge MA",
+      "durationMin": 12.318333333333333,
+      "estimated": false
+     },
+     {
+      "anchor": "Boston Convention and Exhibition Center",
+      "durationMin": 7.675,
+      "estimated": false
+     }
+    ],
+    "bookingScore": 8.3
+   },
+   "ref": "H5"
+  },
+  {
+   "key": "AC Hotel by Marriott Boston Downtown|/hotel/us/ac-by-marriott-boston-downtown.html",
+   "name": "AC Hotel by Marriott Boston Downtown",
+   "address": "South End, Boston",
+   "distanceText": "1 miles from downtown",
+   "price": 221,
+   "priceWarning": null,
+   "currency": "USD",
+   "tax": null,
+   "bookingScore": 7.9,
+   "bookingReviews": 144,
+   "facts": [
+    "Opens in new window",
+    "Show on map",
+    "Subway Access",
+    "King Room",
+    "1 king bed",
+    "Per night",
+    "Price $221"
+   ],
+   "state": "priced",
+   "priceCard": {
+    "nights": 1,
+    "taxStatus": "complete",
+    "costDrive": {
+     "breakdown": {
+      "room": 221,
+      "tax": 36.35,
+      "fees": 0,
+      "travelHours": 0.49472222222222223,
+      "timeCost": 9.89,
+      "parking": 62,
+      "rides": {
+       "low": 0,
+       "high": 0
+      }
+     }
+    },
+    "costRide": {
+     "breakdown": {
+      "room": 221,
+      "tax": 36.35,
+      "fees": 0,
+      "travelHours": 0.49472222222222223,
+      "timeCost": 9.89,
+      "parking": 0,
+      "rides": {
+       "low": 55.46,
+       "high": 118.86
+      }
+     }
+    },
+    "parking": {
+     "status": "ok",
+     "type": "valet",
+     "perNight": 62
+    },
+    "commute": [
+     {
+      "anchor": "MIT Media Lab, 75 Amherst St, Cambridge MA",
+      "durationMin": 9.531666666666666,
+      "estimated": false
+     },
+     {
+      "anchor": "Boston Convention and Exhibition Center",
+      "durationMin": 5.3100000000000005,
+      "estimated": false
+     }
+    ],
+    "bookingScore": 7.9
+   },
+   "ref": "H6"
+  },
+  {
+   "key": "Hampton by Hilton at the Boston Seaport District|/hotel/us/hampton-inn-boston-seaport-ma.html",
+   "name": "Hampton by Hilton at the Boston Seaport District",
+   "address": "Waterfront, Boston",
+   "distanceText": "1.4 miles from downtown",
+   "price": 152,
+   "priceWarning": null,
+   "currency": "USD",
+   "tax": null,
+   "bookingScore": 8.4,
+   "bookingReviews": 1948,
+   "facts": [
+    "Opens in new window",
+    "Show on map",
+    "Sustainability certification",
+    "Queen Room with Two Queen Beds",
+    "2 queen beds",
+    "Breakfast included",
+    "We have 4 left at this price",
+    "Per night",
+    "Price $152"
+   ],
+   "state": "priced",
+   "priceCard": {
+    "nights": 1,
+    "taxStatus": "complete",
+    "costDrive": {
+     "breakdown": {
+      "room": 152,
+      "tax": 25,
+      "fees": 0,
+      "travelHours": 0.46911111111111115,
+      "timeCost": 9.38,
+      "parking": 62,
+      "rides": {
+       "low": 0,
+       "high": 0
+      }
+     }
+    },
+    "costRide": {
+     "breakdown": {
+      "room": 152,
+      "tax": 25,
+      "fees": 0,
+      "travelHours": 0.46911111111111115,
+      "timeCost": 9.38,
+      "parking": 0,
+      "rides": {
+       "low": 54.22,
+       "high": 116.16
+      }
+     }
+    },
+    "parking": {
+     "status": "ok",
+     "type": "valet",
+     "perNight": 62
+    },
+    "commute": [
+     {
+      "anchor": "MIT Media Lab, 75 Amherst St, Cambridge MA",
+      "durationMin": 11.468333333333334,
+      "estimated": false
+     },
+     {
+      "anchor": "Boston Convention and Exhibition Center",
+      "durationMin": 2.605,
+      "estimated": false
+     }
+    ],
+    "bookingScore": 8.4
+   },
+   "ref": "H7"
+  },
+  {
+   "key": "Hilton Garden Inn Boston Logan Airport|/hotel/us/hilton-garden-inn-boston-logan-airport.html",
+   "name": "Hilton Garden Inn Boston Logan Airport",
+   "address": "East Boston, Boston",
+   "distanceText": "3.2 miles from downtown",
+   "price": 135,
+   "priceWarning": null,
+   "currency": "USD",
+   "tax": null,
+   "bookingScore": 8.6,
+   "bookingReviews": 1708,
+   "facts": [
+    "Opens in new window",
+    "Show on map",
+    "Sustainability certification",
+    "King Room",
+    "1 king bed",
+    "Per night",
+    "Price $135"
+   ],
+   "state": "priced",
+   "priceCard": {
+    "nights": 1,
+    "taxStatus": "complete",
+    "costDrive": {
+     "breakdown": {
+      "room": 135,
+      "tax": 22.21,
+      "fees": 0,
+      "travelHours": 0.7948333333333333,
+      "timeCost": 15.9,
+      "parking": 25,
+      "rides": {
+       "low": 0,
+       "high": 0
+      }
+     }
+    },
+    "costRide": {
+     "breakdown": {
+      "room": 135,
+      "tax": 22.21,
+      "fees": 0,
+      "travelHours": 0.7948333333333333,
+      "timeCost": 15.9,
+      "parking": 0,
+      "rides": {
+       "low": 84.12,
+       "high": 180.28
+      }
+     }
+    },
+    "parking": {
+     "status": "ok",
+     "type": "self",
+     "perNight": 25
+    },
+    "commute": [
+     {
+      "anchor": "MIT Media Lab, 75 Amherst St, Cambridge MA",
+      "durationMin": 13.276666666666667,
+      "estimated": false
+     },
+     {
+      "anchor": "Boston Convention and Exhibition Center",
+      "durationMin": 10.568333333333333,
+      "estimated": false
+     }
+    ],
+    "bookingScore": 8.6
+   },
+   "ref": "H8"
+  },
+  {
+   "key": "Omni Boston Hotel at the Seaport|/hotel/us/omni-boston-at-the-seaport.html",
+   "name": "Omni Boston Hotel at the Seaport",
+   "address": "Waterfront, Boston",
+   "distanceText": "1.1 miles from downtown",
+   "price": 255,
+   "priceWarning": null,
+   "currency": "USD",
+   "tax": null,
+   "bookingScore": 8.7,
+   "bookingReviews": 2579,
+   "facts": [
+    "Opens in new window",
+    "Show on map",
+    "Artist Tower Studio Room 1 King Bed",
+    "1 king bed",
+    "Free cancellation",
+    "No prepayment needed",
+    "– pay at the property",
+    "Per night",
+    "Price $255"
+   ],
+   "state": "priced",
+   "priceCard": {
+    "nights": 1,
+    "taxStatus": "complete",
+    "costDrive": {
+     "breakdown": {
+      "room": 255,
+      "tax": 41.95,
+      "fees": 0,
+      "travelHours": 0.41933333333333334,
+      "timeCost": 8.39,
+      "parking": 60,
+      "rides": {
+       "low": 0,
+       "high": 0
+      }
+     }
+    },
+    "costRide": {
+     "breakdown": {
+      "room": 255,
+      "tax": 41.95,
+      "fees": 0,
+      "travelHours": 0.41933333333333334,
+      "timeCost": 8.39,
+      "parking": 0,
+      "rides": {
+       "low": 51.88,
+       "high": 111.14
+      }
+     }
+    },
+    "parking": {
+     "status": "ok",
+     "type": "self",
+     "perNight": 60
+    },
+    "commute": [
+     {
+      "anchor": "MIT Media Lab, 75 Amherst St, Cambridge MA",
+      "durationMin": 10.55,
+      "estimated": false
+     },
+     {
+      "anchor": "Boston Convention and Exhibition Center",
+      "durationMin": 2.03,
+      "estimated": false
+     }
+    ],
+    "bookingScore": 8.7
+   },
+   "ref": "H9"
+  },
+  {
+   "key": "Hotel Commonwealth|/hotel/us/c-boston-massachusettes.html",
+   "name": "Hotel Commonwealth",
+   "address": "Fenway Kenmore, Boston",
+   "distanceText": "2 miles from downtown",
+   "price": 249,
+   "priceWarning": null,
+   "currency": "USD",
+   "tax": null,
+   "bookingScore": 9,
+   "bookingReviews": 1321,
+   "facts": [
+    "Opens in new window",
+    "Show on map",
+    "Location",
+    "9.4",
+    "Black Friday Deal",
+    "King Room - Disability Access",
+    "1 king bed",
+    "Free cancellation",
+    "Per night",
+    "$339",
+    "Original price $339. Current price $249."
+   ],
+   "state": "priced",
+   "priceCard": {
+    "nights": 1,
+    "taxStatus": "complete",
+    "costDrive": {
+     "breakdown": {
+      "room": 249,
+      "tax": 40.96,
+      "fees": 0,
+      "travelHours": 0.5307222222222223,
+      "timeCost": 10.61,
+      "parking": 75,
+      "rides": {
+       "low": 0,
+       "high": 0
+      }
+     }
+    },
+    "costRide": {
+     "breakdown": {
+      "room": 249,
+      "tax": 40.96,
+      "fees": 0,
+      "travelHours": 0.5307222222222223,
+      "timeCost": 10.61,
+      "parking": 0,
+      "rides": {
+       "low": 57.1,
+       "high": 122.32
+      }
+     }
+    },
+    "parking": {
+     "status": "ok",
+     "type": "valet",
+     "perNight": 75
+    },
+    "commute": [
+     {
+      "anchor": "MIT Media Lab, 75 Amherst St, Cambridge MA",
+      "durationMin": 5.276666666666667,
+      "estimated": false
+     },
+     {
+      "anchor": "Boston Convention and Exhibition Center",
+      "durationMin": 10.645000000000001,
+      "estimated": false
+     }
+    ],
+    "bookingScore": 9
+   },
+   "ref": "H10"
+  },
+  {
+   "key": "Hotel AKA Back Bay|/hotel/us/hotel-aka-back-bay.html",
+   "name": "Hotel AKA Back Bay",
+   "address": "Back Bay, Boston",
+   "distanceText": "1 miles from downtown",
+   "price": 324,
+   "priceWarning": null,
+   "currency": "USD",
+   "tax": null,
+   "bookingScore": 8.8,
+   "bookingReviews": 447,
+   "facts": [
+    "Opens in new window",
+    "Show on map",
+    "Subway Access",
+    "Location",
+    "9.6",
+    "Standard King Room",
+    "1 king bed",
+    "Free cancellation",
+    "Per night",
+    "Price $324"
+   ],
+   "state": "priced",
+   "priceCard": {
+    "nights": 1,
+    "taxStatus": "complete",
+    "costDrive": {
+     "breakdown": {
+      "room": 340,
+      "tax": 55.93,
+      "fees": 0,
+      "travelHours": 0.44,
+      "timeCost": 8.8,
+      "parking": 68,
+      "rides": {
+       "low": 0,
+       "high": 0
+      }
+     }
+    },
+    "costRide": {
+     "breakdown": {
+      "room": 340,
+      "tax": 55.93,
+      "fees": 0,
+      "travelHours": 0.44,
+      "timeCost": 8.8,
+      "parking": 0,
+      "rides": {
+       "low": 51.9,
+       "high": 111.2
+      }
+     }
+    },
+    "parking": {
+     "status": "ok",
+     "type": "valet",
+     "perNight": 68
+    },
+    "commute": [
+     {
+      "anchor": "MIT Media Lab, 75 Amherst St, Cambridge MA",
+      "durationMin": 6.488333333333333,
+      "estimated": false
+     },
+     {
+      "anchor": "Boston Convention and Exhibition Center",
+      "durationMin": 6.711666666666667,
+      "estimated": false
+     }
+    ],
+    "bookingScore": 8.8
+   },
+   "ref": "H11"
+  },
+  {
+   "key": "Wyndham Boston Beacon Hill|/hotel/us/wyndham-boston-beacon-hill.html",
+   "name": "Wyndham Boston Beacon Hill",
+   "address": "West End, Boston",
+   "distanceText": "0.5 miles from downtown",
+   "price": 265,
+   "priceWarning": null,
+   "currency": "USD",
+   "tax": null,
+   "bookingScore": 7.2,
+   "bookingReviews": 3529,
+   "facts": [
+    "Opens in new window",
+    "Show on map",
+    "Subway Access",
+    "Sustainability certification",
+    "Standard Room with Two Double Beds",
+    "2 full beds",
+    "Free cancellation",
+    "No prepayment needed",
+    "– pay at the property",
+    "Per night",
+    "Price $265"
+   ],
+   "state": "priced",
+   "priceCard": {
+    "nights": 1,
+    "taxStatus": "complete",
+    "costDrive": {
+     "breakdown": {
+      "room": 265,
+      "tax": 43.59,
+      "fees": 0,
+      "travelHours": 0.41611111111111115,
+      "timeCost": 8.32,
+      "parking": 58,
+      "rides": {
+       "low": 0,
+       "high": 0
+      }
+     }
+    },
+    "costRide": {
+     "breakdown": {
+      "room": 265,
+      "tax": 43.59,
+      "fees": 0,
+      "travelHours": 0.41611111111111115,
+      "timeCost": 8.32,
+      "parking": 0,
+      "rides": {
+       "low": 53.16,
+       "high": 113.94
+      }
+     }
+    },
+    "parking": {
+     "status": "ok",
+     "type": "valet",
+     "perNight": 58
+    },
+    "commute": [
+     {
+      "anchor": "MIT Media Lab, 75 Amherst St, Cambridge MA",
+      "durationMin": 4.79,
+      "estimated": false
+     },
+     {
+      "anchor": "Boston Convention and Exhibition Center",
+      "durationMin": 7.693333333333333,
+      "estimated": false
+     }
+    ],
+    "bookingScore": 7.2
+   },
+   "ref": "H12"
+  },
+  {
+   "key": "The Verb Hotel|/hotel/us/the-verb.html",
+   "name": "The Verb Hotel",
+   "address": "Fenway Kenmore, Boston",
+   "distanceText": "2.2 miles from downtown",
+   "price": 202,
+   "priceWarning": null,
+   "currency": "USD",
+   "tax": null,
+   "bookingScore": 9.3,
+   "bookingReviews": 2499,
+   "facts": [
+    "Opens in new window",
+    "Show on map",
+    "Location",
+    "9.6",
+    "Black Friday Deal",
+    "Standard King Room with Pool View",
+    "1 king bed",
+    "Breakfast included",
+    "We have 6 left at this price",
+    "Per night",
+    "$271",
+    "Original price $271. Current price $202."
+   ],
+   "state": "priced",
+   "priceCard": {
+    "nights": 1,
+    "taxStatus": "complete",
+    "costDrive": {
+     "breakdown": {
+      "room": 202,
+      "tax": 33.23,
+      "fees": 0,
+      "travelHours": 0.5697777777777778,
+      "timeCost": 11.4,
+      "parking": 73,
+      "rides": {
+       "low": 0,
+       "high": 0
+      }
+     }
+    },
+    "costRide": {
+     "breakdown": {
+      "room": 202,
+      "tax": 33.23,
+      "fees": 0,
+      "travelHours": 0.5697777777777778,
+      "timeCost": 11.4,
+      "parking": 0,
+      "rides": {
+       "low": 59.22,
+       "high": 126.9
+      }
+     }
+    },
+    "parking": {
+     "status": "ok",
+     "type": "valet",
+     "perNight": 73
+    },
+    "commute": [
+     {
+      "anchor": "MIT Media Lab, 75 Amherst St, Cambridge MA",
+      "durationMin": 6,
+      "estimated": false
+     },
+     {
+      "anchor": "Boston Convention and Exhibition Center",
+      "durationMin": 11.093333333333334,
+      "estimated": false
+     }
+    ],
+    "bookingScore": 9.3
+   },
+   "ref": "H13"
+  },
+  {
+   "key": "Holiday Inn Express Boston by IHG|/hotel/us/holiday-inn-express-boston.html",
+   "name": "Holiday Inn Express Boston by IHG",
+   "address": "Dorchester, Boston",
+   "distanceText": "2.2 miles from downtown",
+   "price": 123,
+   "priceWarning": null,
+   "currency": "USD",
+   "tax": null,
+   "bookingScore": 8.3,
+   "bookingReviews": 1783,
+   "facts": [
+    "Opens in new window",
+    "Show on map",
+    "Subway Access",
+    "Queen Room with Two Queen Beds and Sofa Bed - Extra Floor Space",
+    "3 beds (1 sofa bed, 2 queens)",
+    "Breakfast included",
+    "We have 6 left at this price",
+    "Per night",
+    "Price $123"
+   ],
+   "state": "priced",
+   "priceCard": {
+    "nights": 1,
+    "taxStatus": "complete",
+    "costDrive": {
+     "breakdown": {
+      "room": 123,
+      "tax": 20.23,
+      "fees": 0,
+      "travelHours": 0.6790555555555555,
+      "timeCost": 13.58,
+      "parking": 20,
+      "rides": {
+       "low": 0,
+       "high": 0
+      }
+     }
+    },
+    "costRide": {
+     "breakdown": {
+      "room": 123,
+      "tax": 20.23,
+      "fees": 0,
+      "travelHours": 0.6790555555555555,
+      "timeCost": 13.58,
+      "parking": 0,
+      "rides": {
+       "low": 72.44,
+       "high": 155.22
+      }
+     }
+    },
+    "parking": {
+     "status": "ok",
+     "type": "self",
+     "perNight": 20
+    },
+    "commute": [
+     {
+      "anchor": "MIT Media Lab, 75 Amherst St, Cambridge MA",
+      "durationMin": 12.618333333333334,
+      "estimated": false
+     },
+     {
+      "anchor": "Boston Convention and Exhibition Center",
+      "durationMin": 7.753333333333333,
+      "estimated": false
+     }
+    ],
+    "bookingScore": 8.3
+   },
+   "ref": "H14"
+  },
+  {
+   "key": "The Midtown Hotel MOD Collection by Sonesta|/hotel/us/midtown.html",
+   "name": "The Midtown Hotel MOD Collection by Sonesta",
+   "address": "Back Bay, Boston",
+   "distanceText": "1.7 miles from downtown",
+   "price": 145,
+   "priceWarning": null,
+   "currency": "USD",
+   "tax": null,
+   "bookingScore": 7.7,
+   "bookingReviews": 312,
+   "facts": [
+    "Opens in new window",
+    "Show on map",
+    "Subway Access",
+    "Double Room with Two Double Beds - Non-Smoking",
+    "2 queen beds",
+    "We have 6 left at this price",
+    "Per night",
+    "Price $145"
+   ],
+   "state": "priced",
+   "priceCard": {
+    "nights": 1,
+    "taxStatus": "complete",
+    "costDrive": {
+     "breakdown": {
+      "room": 145,
+      "tax": 23.85,
+      "fees": 0,
+      "travelHours": 0.5137777777777778,
+      "timeCost": 10.28,
+      "parking": 45,
+      "rides": {
+       "low": 0,
+       "high": 0
+      }
+     }
+    },
+    "costRide": {
+     "breakdown": {
+      "room": 145,
+      "tax": 23.85,
+      "fees": 0,
+      "travelHours": 0.5137777777777778,
+      "timeCost": 10.28,
+      "parking": 0,
+      "rides": {
+       "low": 56.08,
+       "high": 120.16
+      }
+     }
+    },
+    "parking": {
+     "status": "ok",
+     "type": "self",
+     "perNight": 45
+    },
+    "commute": [
+     {
+      "anchor": "MIT Media Lab, 75 Amherst St, Cambridge MA",
+      "durationMin": 6.423333333333333,
+      "estimated": false
+     },
+     {
+      "anchor": "Boston Convention and Exhibition Center",
+      "durationMin": 8.99,
+      "estimated": false
+     }
+    ],
+    "bookingScore": 7.7
+   },
+   "ref": "H15"
+  },
+  {
+   "key": "citizenM Boston Back Bay|/hotel/us/citizenm-boston-back-bay.html",
+   "name": "citizenM Boston Back Bay",
+   "address": "Fenway Kenmore, Boston",
+   "distanceText": "1.8 miles from downtown",
+   "price": 199,
+   "priceWarning": null,
+   "currency": "USD",
+   "tax": null,
+   "bookingScore": 8.7,
+   "bookingReviews": 4587,
+   "facts": [
+    "Opens in new window",
+    "Show on map",
+    "Sustainability certification",
+    "Location",
+    "9.6",
+    "King Room",
+    "1 king bed",
+    "Free cancellation",
+    "No prepayment needed",
+    "– pay at the property",
+    "We have 5 left at this price",
+    "Per night",
+    "Price $199"
+   ],
+   "state": "priced",
+   "priceCard": {
+    "nights": 1,
+    "taxStatus": "complete",
+    "costDrive": {
+     "breakdown": {
+      "room": 199,
+      "tax": 32.74,
+      "fees": 0,
+      "travelHours": 0.7403888888888889,
+      "timeCost": 14.81,
+      "parking": 40,
+      "rides": {
+       "low": 0,
+       "high": 0
+      }
+     }
+    },
+    "costRide": {
+     "breakdown": {
+      "room": 199,
+      "tax": 32.74,
+      "fees": 0,
+      "travelHours": 0.7403888888888889,
+      "timeCost": 14.81,
+      "parking": 0,
+      "rides": {
+       "low": 83.56,
+       "high": 179.06
+      }
+     }
+    },
+    "parking": {
+     "status": "ok",
+     "type": "public",
+     "perNight": 40
+    },
+    "commute": [
+     {
+      "anchor": "MIT Media Lab, 75 Amherst St, Cambridge MA",
+      "durationMin": 10.155,
+      "estimated": false
+     },
+     {
+      "anchor": "Boston Convention and Exhibition Center",
+      "durationMin": 12.056666666666667,
+      "estimated": false
+     }
+    ],
+    "bookingScore": 8.7
+   },
+   "ref": "H16"
+  },
+  {
+   "key": "Hyatt Place Boston/Seaport District|/hotel/us/hyatt-place-boston-seaport-district.html",
+   "name": "Hyatt Place Boston/Seaport District",
+   "address": "Waterfront, Boston",
+   "distanceText": "1.3 miles from downtown",
+   "price": 199,
+   "priceWarning": null,
+   "currency": "USD",
+   "tax": null,
+   "bookingScore": 8.9,
+   "bookingReviews": 2339,
+   "facts": [
+    "Opens in new window",
+    "Show on map",
+    "Sustainability certification",
+    "Standard King Room with Sofa Bed",
+    "2 beds (1 king, 1 sofa bed)",
+    "Breakfast included",
+    "Free cancellation",
+    "No prepayment needed",
+    "– pay at the property",
+    "Per night",
+    "Price $199"
+   ],
+   "state": "priced",
+   "priceCard": {
+    "nights": 1,
+    "taxStatus": "complete",
+    "costDrive": {
+     "breakdown": {
+      "room": 199,
+      "tax": 32.74,
+      "fees": 0,
+      "travelHours": 0.44800000000000006,
+      "timeCost": 8.96,
+      "parking": null,
+      "rides": {
+       "low": 0,
+       "high": 0
+      }
+     }
+    },
+    "costRide": {
+     "breakdown": {
+      "room": 199,
+      "tax": 32.74,
+      "fees": 0,
+      "travelHours": 0.44800000000000006,
+      "timeCost": 8.96,
+      "parking": 0,
+      "rides": {
+       "low": 52.26,
+       "high": 111.98
+      }
+     }
+    },
+    "parking": {
+     "status": "unknown",
+     "type": "valet",
+     "perNight": null
+    },
+    "commute": [
+     {
+      "anchor": "MIT Media Lab, 75 Amherst St, Cambridge MA",
+      "durationMin": 11.116666666666667,
+      "estimated": false
+     },
+     {
+      "anchor": "Boston Convention and Exhibition Center",
+      "durationMin": 2.3233333333333333,
+      "estimated": false
+     }
+    ],
+    "bookingScore": 8.9
+   },
+   "ref": "H17"
+  },
+  {
+   "key": "Copley Square Hotel, a FOUND Hotel|/hotel/us/copley-square.html",
+   "name": "Copley Square Hotel, a FOUND Hotel",
+   "address": "Back Bay, Boston",
+   "distanceText": "1.3 miles from downtown",
+   "price": 159,
+   "priceWarning": null,
+   "currency": "USD",
+   "tax": null,
+   "bookingScore": 7.9,
+   "bookingReviews": 2258,
+   "facts": [
+    "Opens in new window",
+    "Featured",
+    "Show on map",
+    "Subway Access",
+    "Location",
+    "9.4",
+    "Double Room",
+    "1 full bed",
+    "We have 3 left at this price",
+    "Per night",
+    "Price $159"
+   ],
+   "state": "priced",
+   "priceCard": {
+    "nights": 1,
+    "taxStatus": "complete",
+    "costDrive": {
+     "breakdown": {
+      "room": 159,
+      "tax": 26.16,
+      "fees": 0,
+      "travelHours": 0.5120555555555556,
+      "timeCost": 10.24,
+      "parking": 65,
+      "rides": {
+       "low": 0,
+       "high": 0
+      }
+     }
+    },
+    "costRide": {
+     "breakdown": {
+      "room": 159,
+      "tax": 26.16,
+      "fees": 0,
+      "travelHours": 0.5120555555555556,
+      "timeCost": 10.24,
+      "parking": 0,
+      "rides": {
+       "low": 55.82,
+       "high": 119.6
+      }
+     }
+    },
+    "parking": {
+     "status": "ok",
+     "type": "valet",
+     "perNight": 65
+    },
+    "commute": [
+     {
+      "anchor": "MIT Media Lab, 75 Amherst St, Cambridge MA",
+      "durationMin": 6.75,
+      "estimated": false
+     },
+     {
+      "anchor": "Boston Convention and Exhibition Center",
+      "durationMin": 8.611666666666668,
+      "estimated": false
+     }
+    ],
+    "bookingScore": 7.9
+   },
+   "ref": "H18"
+  },
+  {
+   "key": "Club Quarters Hotel Faneuil Hall, Boston|/hotel/us/club-quarters-in-boston.html",
+   "name": "Club Quarters Hotel Faneuil Hall, Boston",
+   "address": "Downtown Boston, Boston",
+   "distanceText": "0.2 miles from downtown",
+   "price": 275,
+   "priceWarning": null,
+   "currency": "USD",
+   "tax": null,
+   "bookingScore": 8.3,
+   "bookingReviews": 3882,
+   "facts": [
+    "Opens in new window",
+    "Show on map",
+    "Subway Access",
+    "Location",
+    "9.5",
+    "Standard Queen Room",
+    "1 queen bed",
+    "Free cancellation",
+    "Per night",
+    "$299",
+    "Original price $299. Current price $275."
+   ],
+   "state": "priced",
+   "priceCard": {
+    "nights": 1,
+    "taxStatus": "complete",
+    "costDrive": {
+     "breakdown": {
+      "room": 299,
+      "tax": 49.19,
+      "fees": 0,
+      "travelHours": 0.3831111111111111,
+      "timeCost": 7.66,
+      "parking": null,
+      "rides": {
+       "low": 0,
+       "high": 0
+      }
+     }
+    },
+    "costRide": {
+     "breakdown": {
+      "room": 299,
+      "tax": 49.19,
+      "fees": 0,
+      "travelHours": 0.3831111111111111,
+      "timeCost": 7.66,
+      "parking": 0,
+      "rides": {
+       "low": 48.68,
+       "high": 104.3
+      }
+     }
+    },
+    "parking": {
+     "status": "flagged",
+     "type": "self",
+     "perNight": 27
+    },
+    "commute": [
+     {
+      "anchor": "MIT Media Lab, 75 Amherst St, Cambridge MA",
+      "durationMin": 7.058333333333334,
+      "estimated": false
+     },
+     {
+      "anchor": "Boston Convention and Exhibition Center",
+      "durationMin": 4.4350000000000005,
+      "estimated": false
+     }
+    ],
+    "bookingScore": 8.3
+   },
+   "ref": "H19"
+  },
+  {
+   "key": "Hotel AKA Boston Common|/hotel/us/hotel-aka-boston-common.html",
+   "name": "Hotel AKA Boston Common",
+   "address": "Downtown Boston, Boston",
+   "distanceText": "0.2 miles from downtown",
+   "price": 307,
+   "priceWarning": null,
+   "currency": "USD",
+   "tax": null,
+   "bookingScore": 8.4,
+   "bookingReviews": 392,
+   "facts": [
+    "Opens in new window",
+    "Show on map",
+    "Subway Access",
+    "Location",
+    "9.5",
+    "Deluxe King Room",
+    "1 king bed",
+    "Free cancellation",
+    "Per night",
+    "Price $307"
+   ],
+   "state": "priced",
+   "priceCard": {
+    "nights": 1,
+    "taxStatus": "complete",
+    "costDrive": {
+     "breakdown": {
+      "room": 325,
+      "tax": 53.46,
+      "fees": 0,
+      "travelHours": 0.39194444444444443,
+      "timeCost": 7.84,
+      "parking": 65,
+      "rides": {
+       "low": 0,
+       "high": 0
+      }
+     }
+    },
+    "costRide": {
+     "breakdown": {
+      "room": 325,
+      "tax": 53.46,
+      "fees": 0,
+      "travelHours": 0.39194444444444443,
+      "timeCost": 7.84,
+      "parking": 0,
+      "rides": {
+       "low": 48.98,
+       "high": 104.98
+      }
+     }
+    },
+    "parking": {
+     "status": "ok",
+     "type": "valet",
+     "perNight": 65
+    },
+    "commute": [
+     {
+      "anchor": "MIT Media Lab, 75 Amherst St, Cambridge MA",
+      "durationMin": 6.256666666666666,
+      "estimated": false
+     },
+     {
+      "anchor": "Boston Convention and Exhibition Center",
+      "durationMin": 5.501666666666667,
+      "estimated": false
+     }
+    ],
+    "bookingScore": 8.4
+   },
+   "ref": "H20"
+  },
+  {
+   "key": "DoubleTree Suites by Hilton Hotel Boston - Cambridge|/hotel/us/doubletree-guest-suites-boston.html",
+   "name": "DoubleTree Suites by Hilton Hotel Boston - Cambridge",
+   "address": "Allston/Brighton, Boston",
+   "distanceText": "3.1 miles from downtown",
+   "price": 144,
+   "priceWarning": null,
+   "currency": "USD",
+   "tax": null,
+   "bookingScore": 8.6,
+   "bookingReviews": 710,
+   "facts": [
+    "Opens in new window",
+    "Show on map",
+    "Sustainability certification",
+    "King Suite",
+    "Private suite",
+    "1 bedroom",
+    "1 living room",
+    "420 ft²",
+    "1 king bed",
+    "Per night",
+    "Price $144"
+   ],
+   "state": "priced",
+   "priceCard": {
+    "nights": 1,
+    "taxStatus": "complete",
+    "costDrive": {
+     "breakdown": {
+      "room": 144,
+      "tax": 23.69,
+      "fees": 0,
+      "travelHours": 0.6026111111111111,
+      "timeCost": 12.05,
+      "parking": 47,
+      "rides": {
+       "low": 0,
+       "high": 0
+      }
+     }
+    },
+    "costRide": {
+     "breakdown": {
+      "room": 144,
+      "tax": 23.69,
+      "fees": 0,
+      "travelHours": 0.6026111111111111,
+      "timeCost": 12.05,
+      "parking": 0,
+      "rides": {
+       "low": 68.3,
+       "high": 146.4
+      }
+     }
+    },
+    "parking": {
+     "status": "ok",
+     "type": "self",
+     "perNight": 47
+    },
+    "commute": [
+     {
+      "anchor": "MIT Media Lab, 75 Amherst St, Cambridge MA",
+      "durationMin": 7.653333333333333,
+      "estimated": false
+     },
+     {
+      "anchor": "Boston Convention and Exhibition Center",
+      "durationMin": 10.425,
+      "estimated": false
+     }
+    ],
+    "bookingScore": 8.6
+   },
+   "ref": "H21"
+  },
+  {
+   "key": "The Godfrey Hotel Boston|/hotel/us/the-godfrey-boston.html",
+   "name": "The Godfrey Hotel Boston",
+   "address": "Theater District, Boston",
+   "distanceText": "0.4 miles from downtown",
+   "price": 263,
+   "priceWarning": null,
+   "currency": "USD",
+   "tax": null,
+   "bookingScore": 8.9,
+   "bookingReviews": 2943,
+   "facts": [
+    "Opens in new window",
+    "Show on map",
+    "Subway Access",
+    "Location",
+    "9.6",
+    "Black Friday Deal",
+    "King Room",
+    "1 king bed",
+    "Per night",
+    "$358",
+    "Original price $358. Current price $263."
+   ],
+   "state": "priced",
+   "priceCard": {
+    "nights": 1,
+    "taxStatus": "complete",
+    "costDrive": {
+     "breakdown": {
+      "room": 263,
+      "tax": 43.26,
+      "fees": 0,
+      "travelHours": 0.4956666666666667,
+      "timeCost": 9.91,
+      "parking": 65,
+      "rides": {
+       "low": 0,
+       "high": 0
+      }
+     }
+    },
+    "costRide": {
+     "breakdown": {
+      "room": 263,
+      "tax": 43.26,
+      "fees": 0,
+      "travelHours": 0.4956666666666667,
+      "timeCost": 9.91,
+      "parking": 0,
+      "rides": {
+       "low": 54.94,
+       "high": 117.76
+      }
+     }
+    },
+    "parking": {
+     "status": "ok",
+     "type": "valet",
+     "perNight": 65
+    },
+    "commute": [
+     {
+      "anchor": "MIT Media Lab, 75 Amherst St, Cambridge MA",
+      "durationMin": 8.585,
+      "estimated": false
+     },
+     {
+      "anchor": "Boston Convention and Exhibition Center",
+      "durationMin": 6.285,
+      "estimated": false
+     }
+    ],
+    "bookingScore": 8.9
+   },
+   "ref": "H22"
+  },
+  {
+   "key": "Homewood Suites by Hilton Boston Seaport District|/hotel/us/homewood-suites-by-hilton-boston-seaport-ma.html",
+   "name": "Homewood Suites by Hilton Boston Seaport District",
+   "address": "Waterfront, Boston",
+   "distanceText": "1.4 miles from downtown",
+   "price": 171,
+   "priceWarning": null,
+   "currency": "USD",
+   "tax": null,
+   "bookingScore": 8.4,
+   "bookingReviews": 807,
+   "facts": [
+    "Opens in new window",
+    "Show on map",
+    "Sustainability certification",
+    "King Studio Suite",
+    "Entire studio",
+    "1 bedroom",
+    "1 kitchen",
+    "409 ft²",
+    "1 king bed",
+    "Breakfast included",
+    "Per night",
+    "Price $171"
+   ],
+   "state": "priced",
+   "priceCard": {
+    "nights": 1,
+    "taxStatus": "complete",
+    "costDrive": {
+     "breakdown": {
+      "room": 171,
+      "tax": 28.13,
+      "fees": 0,
+      "travelHours": 0.47300000000000003,
+      "timeCost": 9.46,
+      "parking": 62,
+      "rides": {
+       "low": 0,
+       "high": 0
+      }
+     }
+    },
+    "costRide": {
+     "breakdown": {
+      "room": 171,
+      "tax": 28.13,
+      "fees": 0,
+      "travelHours": 0.47300000000000003,
+      "timeCost": 9.46,
+      "parking": 0,
+      "rides": {
+       "low": 53.82,
+       "high": 115.34
+      }
+     }
+    },
+    "parking": {
+     "status": "ok",
+     "type": "valet",
+     "perNight": 62
+    },
+    "commute": [
+     {
+      "anchor": "MIT Media Lab, 75 Amherst St, Cambridge MA",
+      "durationMin": 11.525,
+      "estimated": false
+     },
+     {
+      "anchor": "Boston Convention and Exhibition Center",
+      "durationMin": 2.665,
+      "estimated": false
+     }
+    ],
+    "bookingScore": 8.4
+   },
+   "ref": "H23"
+  },
+  {
+   "key": "Hyatt Centric Faneuil Hall Boston|/hotel/us/hyatt-centric-faneuil-hall-boston.html",
+   "name": "Hyatt Centric Faneuil Hall Boston",
+   "address": "Financial District, Boston",
+   "distanceText": "350 feet from downtown",
+   "price": 334,
+   "priceWarning": null,
+   "currency": "USD",
+   "tax": null,
+   "bookingScore": 8.6,
+   "bookingReviews": 2017,
+   "facts": [
+    "Opens in new window",
+    "Show on map",
+    "Subway Access",
+    "Location",
+    "9.6",
+    "King Room",
+    "1 king bed",
+    "Free cancellation",
+    "No prepayment needed",
+    "– pay at the property",
+    "Per night",
+    "Price $334"
+   ],
+   "state": "priced",
+   "priceCard": {
+    "nights": 1,
+    "taxStatus": "complete",
+    "costDrive": {
+     "breakdown": {
+      "room": 334,
+      "tax": 54.94,
+      "fees": 0,
+      "travelHours": 0.3837777777777778,
+      "timeCost": 7.68,
+      "parking": 70,
+      "rides": {
+       "low": 0,
+       "high": 0
+      }
+     }
+    },
+    "costRide": {
+     "breakdown": {
+      "room": 334,
+      "tax": 54.94,
+      "fees": 0,
+      "travelHours": 0.3837777777777778,
+      "timeCost": 7.68,
+      "parking": 0,
+      "rides": {
+       "low": 48.66,
+       "high": 104.28
+      }
+     }
+    },
+    "parking": {
+     "status": "ok",
+     "type": "valet",
+     "perNight": 70
+    },
+    "commute": [
+     {
+      "anchor": "MIT Media Lab, 75 Amherst St, Cambridge MA",
+      "durationMin": 6.828333333333333,
+      "estimated": false
+     },
+     {
+      "anchor": "Boston Convention and Exhibition Center",
+      "durationMin": 4.6850000000000005,
+      "estimated": false
+     }
+    ],
+    "bookingScore": 8.6
+   },
+   "ref": "H24"
+  },
+  {
+   "key": "Cambria Hotel Boston Downtown - Seaport|/hotel/us/cambria-boston-downtown.html",
+   "name": "Cambria Hotel Boston Downtown - Seaport",
+   "address": "South Boston, Boston",
+   "distanceText": "1.1 miles from downtown",
+   "price": 179,
+   "priceWarning": null,
+   "currency": "USD",
+   "tax": null,
+   "bookingScore": 7.7,
+   "bookingReviews": 424,
+   "facts": [
+    "Opens in new window",
+    "Show on map",
+    "Subway Access",
+    "Superior Room with Two Queen Beds - Non-Smoking",
+    "2 queen beds",
+    "Free cancellation",
+    "Per night",
+    "Price $179"
+   ],
+   "state": "priced",
+   "priceCard": {
+    "nights": 1,
+    "taxStatus": "complete",
+    "costDrive": {
+     "breakdown": {
+      "room": 179,
+      "tax": 34.82,
+      "fees": 0,
+      "travelHours": 0.48644444444444446,
+      "timeCost": 9.73,
+      "parking": 59,
+      "rides": {
+       "low": 0,
+       "high": 0
+      }
+     }
+    },
+    "costRide": {
+     "breakdown": {
+      "room": 179,
+      "tax": 34.82,
+      "fees": 0,
+      "travelHours": 0.48644444444444446,
+      "timeCost": 9.73,
+      "parking": 0,
+      "rides": {
+       "low": 58.52,
+       "high": 125.42
+      }
+     }
+    },
+    "parking": {
+     "status": "ok",
+     "type": "valet",
+     "perNight": 59
+    },
+    "commute": [
+     {
+      "anchor": "MIT Media Lab, 75 Amherst St, Cambridge MA",
+      "durationMin": 9.633333333333333,
+      "estimated": false
+     },
+     {
+      "anchor": "Boston Convention and Exhibition Center",
+      "durationMin": 4.96,
+      "estimated": false
+     }
+    ],
+    "bookingScore": 7.7
+   },
+   "ref": "H25"
+  }
+ ]
+}

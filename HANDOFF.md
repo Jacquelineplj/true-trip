@@ -1,5 +1,21 @@
 # TrueTrip MVP: handoff
 
+> **Latest: live measurement, four pricing fixes and a rebuilt chat (2026-12-01/02), extension 0.6.0.**
+> Read [PRICE-AND-CHAT-2026-12-01.md](validation/PRICE-AND-CHAT-2026-12-01.md) first: it has the coverage and
+> accuracy table, the chat evaluation and the commands to re-run them. Final live run on real Booking.com (20
+> hotels, fresh cache): taxes 20/20, quoted parking 19/20, travel times 20/20, complete totals 20/20. Fixed audit
+> set (30 hotels): quoted parking 25/30, exact fee 19/21 against the reference. The first live run found four
+> defects that fixture tests had hidden: hotel coordinates were never read from the live hotel page (selector),
+> the card reader took the per-night figure instead of the stay total, a search-only deal was priced at the dearer
+> hotel-page rate, and a parking amount was labeled valet when the sentence priced self-parking first. All fixed
+> and covered by tests. The chat is now "model understands and words, code decides": `providers/hotel-chat.js`
+> (two model calls, prompts, answer check) and `providers/hotel-chat-context.js` (what the model sees, limits,
+> ranking, the pick, the card lines). 77 real-model questions: 151/154 runs pass on the final code; on wording
+> never seen before, about 3 in 4 passed at first try (details and the caveat about tuning are in the report).
+> 175 offline tests pass. New scripts: `evaluate:prices`, `evaluate:live`, `evaluate:chat`; `TRUETRIP_CACHE_DIR`
+> isolates their caches. The previous chat code is kept in `out/old-chat-2026-12-01/`. Reload the extension and
+> refresh Booking; the local server must be restarted to load the new chat.
+
 > **Latest: session dates missing from URL (2026-11-17), extension 0.5.1.** The user's exact bare Boston
 > URL had selected dates and prices in Booking's session, but reader.js only checked URL params and
 > falsely blocked all cards. Reproduced in a real browser: after a dated search, returning to the bare URL

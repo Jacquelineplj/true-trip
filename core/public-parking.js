@@ -56,6 +56,9 @@ export function parkingFromProvider(result){
  const parking={...verifyParking(p.claim,p.requiresEvidence?(p.evidence??null):undefined),evidence:p.evidence??null,provider:p.provider??null,cached:p.cached??false,costUsd:p.costUsd??null,llm:p.llm??null};
  if(p.typeUnspecified)parking.typeUnspecified=true;
  if(p.error)parking.reason=`provider error: ${p.error}`;
+ if(parking.status==='flagged'&&parking.reason==='quoted evidence does not state this fee'&&['self','valet'].includes(parking.type)){
+  return {...parking,status:'estimated',estimated:true,estimate:{method:'unverified-rate'}};
+ }
  if(!hasNoOnSiteParkingPolicy(parking))return needsDefaultPublicParking(parking)?defaultPublicParking(parking,'Hotel parking availability is unconfirmed; using a default estimate'):parking;
  const nearby=p.publicParking;
  const verified=verifyPublicParking(nearby?.claim,nearby?.evidence);

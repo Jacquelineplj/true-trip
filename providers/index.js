@@ -23,7 +23,7 @@ export async function realProviders(opts = {}) {
   const research=opts.research??researchHotel;
   const ratingsLookup=createRatingsLookup({research,...(opts.research?{record:null}:{}),...(opts.ratingsCache?{cache:opts.ratingsCache}:{})});
   const modelFor=h=>h.deepSearch?DEFAULT_OPENAI_MODEL:llmModel({model:opts.model??opts.claudeModel});
-  const runner=h=>researchRunner(research,h,{model:modelFor(h),includeRatings:!!h.lookupRatings,preferParking:true,mode:h.deepSearch?'ota':'combined'});
+  const runner=(h,mode=h.deepSearch?'ota':'combined')=>researchRunner(research,h,{model:modelFor(h),includeRatings:!!h.lookupRatings,preferParking:true,mode});
   function otaNearbyParking(h,result){
     const c=result.claim,quote=String(c.source_quote??'');
     const m=quote.match(/\b(\d+(?:\.\d+)?)\s*(ft|feet|m|meters|metres|yards?)\s+away\b/i);
@@ -60,19 +60,24 @@ export async function realProviders(opts = {}) {
     driveRoute,
     ratingsNeedsLocation:googleAvailable()||taAvailable(),
     async findParkingFee(h){
-      const query=hotel=>parking.findParkingFee(hotel,parkingMode()==='search'?{model:modelFor(hotel),runLLM:runner(hotel),noCache:true,persistCache:false,recoverMissing:false}:{model:opts.model??opts.claudeModel});
+      const query=(hotel,mode)=>parking.findParkingFee(hotel,parkingMode()==='search'?{model:modelFor(hotel),runLLM:runner(hotel,mode),noCache:true,persistCache:false,recoverMissing:false}:{model:opts.model??opts.claudeModel});
       const initial=await query(h);
       const verified=verifyParking(initial.claim,initial.evidence);
       if(hasNoOnSiteParkingPolicy(verified))return nearbyParking(h,initial);
       if(needsDefaultPublicParking(verified))return initial;
-      // The hotel answer says paid on-site parking exists but gave no amount: one dedicated
-      // parking-only search is worth it even when "Search deeper" is off.
-      // The model's type label can contradict its own quote ("free" + "available for a surcharge"),
-      // so a quote that states a charge also counts.
-      const quoteSaysPaid=/\b(?:surcharge|(?:additional|extra|daily|nightly)\s+(?:fee|charge|cost)|for a (?:fee|charge)|(?:fees?|charges?)\s+appl(?:y|ies)|paid parking)\b/i.test(verified.quote??'');
+      // Booking may confirm on-site parking without specifying whether it costs extra.
+      const quote=verified.quote??'';
+      const onsiteWithoutAmount=verified.perNight==null&&verified.type!=='none'&&
+        /\bon[ -]?site (?:private |self |valet )?parking\b|\bparking\s+(?:(?:is )?(?:available|provided) )?(?:on[ -]?site|at (?:the )?(?:hotel|property))\b/i.test(quote)&&
+        !/\b(?:no|without)\b[^.;]{0,30}\bparking\b|\bparking (?:is )?(?:not available|unavailable)\b/i.test(quote)&&
+        !describesOffSiteParkingOnly(quote);
+      const quoteSaysPaid=/\b(?:surcharge|(?:additional|extra|daily|nightly)\s+(?:fee|charge|cost)|for a (?:fee|charge)|(?:fees?|charges?)\s+appl(?:y|ies)|paid parking)\b/i.test(quote);
       const paidButNoAmount=verified.perNight==null&&verified.type!=='none'&&(['self','valet'].includes(verified.type)||quoteSaysPaid);
-      if((!h.allowDeepSearch&&!paidButNoAmount)||h.deepSearch||parkingMode()!=='search'||verified.status==='ok'||/HTTP (?:401|429)/.test(initial.error??''))return initial;
-      let fallback=await query({...h,deepSearch:true,lookupRatings:false});
+      if((!h.allowDeepSearch&&!paidButNoAmount&&!onsiteWithoutAmount)||h.deepSearch||parkingMode()!=='search'||verified.status==='ok'||/HTTP (?:401|429)/.test(initial.error??''))return initial;
+      const address=/\d/.test(h.address??'')?h.address:initial.claim?.address??h.address;
+      const mode=onsiteWithoutAmount?'official-parking':'ota';
+      const recovery={attempted:true,model:DEFAULT_OPENAI_MODEL,strategy:onsiteWithoutAmount?'official-first':'dedicated-ota',previousReason:initial.error??verified.reason};
+      let fallback=await query({...h,address,deepSearch:true,lookupRatings:false},mode);
       // An OTA "parking is available nearby" listing means the hotel has no parking of its own:
       // treat it as a no-on-site policy so the named-garage search / $50 estimate path prices it.
       if(fallback.claim&&describesOffSiteParkingOnly(fallback.claim.source_quote))fallback={...fallback,claim:{...fallback.claim,parking_type:'none',parking_fee_per_night:null,offSiteQuotedFee:fallback.claim.parking_fee_per_night??null}};
@@ -82,8 +87,8 @@ export async function realProviders(opts = {}) {
       // use that price directly instead of searching for a named garage. verifyPublicParking still checks
       // the quoted amount, daily/overnight basis, distance and searched source.
       const ota=usable&&fallback.claim?.offSiteQuotedFee!=null?otaNearbyParking(h,fallback):null;
-      if(ota)return {...fallback,publicParking:ota,recovery:{attempted:true,model:DEFAULT_OPENAI_MODEL,strategy:'dedicated-ota',previousReason:initial.error??verified.reason}};
-      return nearbyParking(h,{...(usable?fallback:initial),recovery:{attempted:true,model:DEFAULT_OPENAI_MODEL,strategy:'dedicated-ota',previousReason:initial.error??verified.reason,...(!usable?{reason:fallback.error??checked.reason}:{})}});
+      if(ota)return {...fallback,publicParking:ota,recovery};
+      return nearbyParking(h,{...(usable?fallback:initial),recovery:{...recovery,...(!usable?{reason:fallback.error??checked.reason}:{})}});
     },
     async ratings(h) {
       const out = { google: null, tripadvisor: null, note: null };

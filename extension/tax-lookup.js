@@ -27,5 +27,15 @@
     const best=merge(first,last);
     return {ok:true,data:{...best,status:'unknown',tax:null,reason:best.reason??browserReason??htmlReason??'Tax details unavailable from the hotel page',taxRecovery:{attempted:true,htmlReason:first?.reason??htmlReason,browserReason}}};
   }
-  globalThis.TrueTripTaxLookup={resolve};
+  // Booking can advertise a search-only deal below every row of the hotel page's room table (seen live
+  // 2026-12-01: card $318, cheapest row $340). Keep the advertised stay price and apply the page's own tax terms
+  // to it: percentage components scale with the price, fixed ones stay as they are.
+  function withSearchPrice(hotel,d){
+    if(!d||!hasPrice(hotel)||hotel.priceWarning||(hotel.currency&&hotel.currency!=='USD')||!complete(d)||!Array.isArray(d.components)||hotel.price>=d.price-1)return d;
+    const tax=d.components.reduce((sum,c)=>sum+(Number.isFinite(c.rate)?hotel.price*c.rate/100:c.amount),0);
+    if(!Number.isFinite(tax))return d;
+    const round=n=>Math.round((n+Number.EPSILON)*100)/100;
+    return {...d,price:hotel.price,tax:round(tax),pagePrice:d.price,priceSource:'search-card',accommodationTotal:round(hotel.price+tax)};
+  }
+  globalThis.TrueTripTaxLookup={resolve,withSearchPrice};
 })();

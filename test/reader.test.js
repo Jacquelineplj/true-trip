@@ -19,3 +19,23 @@ test('reader recognizes included taxes and does not guess prices from unrelated 
  assert.equal(readCard(card({title:'Hotel $50 credit'}),0).price,null);
  assert.equal(money('€120').currency,'EUR');
 });
+
+// Live cards (checked 2026-12-01) carry the price test id twice: a "Per night" figure before mandatory fees, then the stay total.
+const liveCard=(prices,fields={})=>({
+ querySelectorAll:selector=>selector.includes('price-and-discounted-price')?prices.map(textContent=>({textContent})):[],
+ querySelector:selector=>{const key=selector.match(/data-testid="([^"]+)/)?.[1];return fields[key]==null?null:{textContent:fields[key],href:fields[key]};},
+});
+test('the stay total is read, not the per-night figure that precedes it',()=>{
+ assert.equal(readCard(liveCard(['$269','$304'],{title:'Westin'}),0).price,304);
+ // Three nights: the per-night figure must never be taken for the stay.
+ assert.equal(readCard(liveCard(['$269','$912'],{title:'Westin'}),0).price,912);
+ // A crossed-out original price sits inside the total element; the current price is the last amount.
+ assert.equal(readCard(liveCard(['$198','$255 $238'],{title:'Commonwealth'}),0).price,238);
+ // Older layout: one element only.
+ assert.equal(readCard(liveCard(['$200'],{title:'Hotel'}),0).price,200);
+ assert.equal(readCard(liveCard([],{title:'Hotel'}),0).price,null);
+});
+test('the neighbourhood is read from the current address test id',()=>{
+ assert.equal(readCard(liveCard(['$100'],{title:'Hotel','address-link':'Back Bay, Boston'}),0).address,'Back Bay, Boston');
+ assert.equal(readCard(liveCard(['$100'],{title:'Hotel',address:'110 Huntington Avenue','address-link':'Back Bay, Boston'}),0).address,'110 Huntington Avenue');
+});

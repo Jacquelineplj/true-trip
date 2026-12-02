@@ -4,7 +4,10 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.cache');
+// TRUETRIP_CACHE_DIR isolates evaluation runs from the cache the extension uses.
+const ROOT = process.env.TRUETRIP_CACHE_DIR
+  ? path.resolve(process.env.TRUETRIP_CACHE_DIR)
+  : path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.cache');
 
 export function makeCache(namespace, { ttlMs = 7 * 86400000, dir = ROOT } = {}) {
   fs.mkdirSync(dir, { recursive: true });

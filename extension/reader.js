@@ -24,7 +24,7 @@
     // hotel link. Only current property cards count; never inspect arbitrary calendar cells/date offers.
     const candidates=new Map();let count=0;
     for(const card of doc.querySelectorAll('[data-testid="property-card"]')){
-      if(!Number.isFinite(money(txt(card,'[data-testid="price-and-discounted-price"]'))?.amount))continue;
+      if(!Number.isFinite(money(stayPriceText(card))?.amount))continue;
       const anchor=card.querySelector('a[data-testid="title-link"]')??card.querySelector('a[href*="/hotel/"]');
       try{
         const link=new URL(anchor?.getAttribute('href')??'',u);
@@ -50,8 +50,14 @@
     const lat=Number(pair?.[0]??el?.getAttribute?.('data-latitude')),lon=Number(pair?.[1]??el?.getAttribute?.('data-longitude'));
     return el&&Number.isFinite(lat)&&Number.isFinite(lon)&&Math.abs(lat)<=90&&Math.abs(lon)<=180?{lat,lon}:null;
   }
+  // Live cards (checked 2026-12-01) repeat this test id: first a "Per night" figure before mandatory fees,
+  // then the stay total. The total is always the last one, and the only one on older layouts.
+  function stayPriceText(card) {
+    const all = card.querySelectorAll ? [...card.querySelectorAll('[data-testid="price-and-discounted-price"]')] : [];
+    return all.length ? txt(all.at(-1)) : txt(card, '[data-testid="price-and-discounted-price"]');
+  }
   function readCard(card, i) {
-    const priceText = txt(card, '[data-testid="price-and-discounted-price"]');
+    const priceText = stayPriceText(card);
     const price = money(priceText);
     const taxesText = txt(card, '[data-testid="taxes-and-charges"]') ?? '';
     const priceIncludesTaxes = /includes taxes|taxes and (?:charges|fees) included/i.test(taxesText);
@@ -65,7 +71,7 @@
       priceWarning: /per night|\/night/i.test(priceText ?? '') ? 'per-night price needs a stay total' : null,
       bookingScore: Number(review.match(/(?:Scored\s*)?(\d{1,2}(?:\.\d)?)/i)?.[1]) || null,
       bookingReviews: Number(review.match(/([\d,]+)\s+reviews?/i)?.[1]?.replace(/,/g, '')) || null,
-      address: txt(card, '[data-testid="address"]'), distanceText: txt(card, '[data-testid="distance"]'),
+      address: txt(card, '[data-testid="address"]') ?? txt(card, '[data-testid="address-link"]'), distanceText: txt(card, '[data-testid="distance"]'),
       url: card.querySelector('a[data-testid="title-link"]')?.href ?? card.querySelector('a[href*="/hotel/"]')?.href ?? null,
     };
   }

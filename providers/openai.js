@@ -22,13 +22,17 @@ export async function runOpenAI(prompt,options={}){
 async function executeOpenAI(prompt, {
   model = llmModel(), apiKey = process.env.OPENAI_API_KEY,
   timeoutMs = 45000, maxOutputTokens = 1800, webSearch = true, maxToolCalls = 3,
-  fetchImpl = fetch, capture, onRequest,
+  fetchImpl = fetch, capture, onRequest, instructions, textFormat, temperature,
 } = {}) {
   if (!apiKey) throw new Error('OPENAI_API_KEY is missing; configure the local .env file');
   const started = Date.now();
   const body = {
     model, store: false, input: prompt,
+    ...(instructions ? { instructions } : {}),
+    ...(textFormat ? { text: { format: textFormat } } : {}),
     ...(/^gpt-(?:5\.|6)/.test(model) ? {reasoning: {effort: 'none'}} : {}),
+    // Reasoning models reject a sampling temperature.
+    ...(temperature != null && !/^(?:gpt-(?:5|6)|o\d)/.test(model) ? {temperature} : {}),
     max_output_tokens: maxOutputTokens,
     ...(webSearch ? {
       tools: [{type: 'web_search', search_context_size: 'low'}],

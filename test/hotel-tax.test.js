@@ -41,3 +41,9 @@ test('hotel structured data resolves linked coordinates and address across graph
  const doc=locationDoc({json:[JSON.stringify({'@graph':[{'@type':'https://schema.org/Hotel',geo:{'@id':'#geo'},address:{'@id':'#address'}},{'@id':'#geo','@type':'GeoCoordinates',latitude:42.34,longitude:-71.03},{'@id':'#address',streetAddress:'670 Summer Street',addressLocality:'Boston'},{'@type':'Restaurant',geo:{latitude:1,longitude:2}}]})]});
  assert.deepEqual(readLocation(doc),{location:{lat:42.34,lon:-71.03},address:'670 Summer Street, Boston'});
 });
+
+test('live hotel pages put the coordinates on the header map links',()=>{
+ // Markup seen on booking.com on 2026-12-01: <a id="map_trigger_header" data-atlas-latlng="lat,lon"> inside the address wrapper.
+ const live={querySelector:s=>s.includes('#map_trigger_header[data-atlas-latlng]')&&s.includes('PropertyHeaderAddressDesktop-wrapper')?{getAttribute:()=>'42.401011737603085,-71.00588858127594'}:null,querySelectorAll:()=>[]};
+ assert.deepEqual(readLocation(live).location,{lat:42.401011737603085,lon:-71.00588858127594});
+});

@@ -22,6 +22,7 @@ import {llmQueueStats} from '../providers/llm.js';
 import {readHotelTaxes,closeTaxBrowser,taxQueueStats} from '../providers/hotel-taxes.js';
 import {initializeUsageLog,readUsage,withPageUsage,appendUsage,currentPageUsage} from '../providers/usage.js';
 import {parkingFromProvider} from '../core/public-parking.js';
+import {answerHotelChat,validHotelChat} from '../providers/hotel-chat.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 initializeUsageLog();
@@ -31,14 +32,32 @@ const log = (m) => console.error(`[${new Date().toISOString().slice(11, 19)}] ${
 
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET,POST,OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type' };
 const send = (res, code, body, headers = {}) => { res.writeHead(code, { 'Content-Type': 'application/json', ...CORS, ...headers }); res.end(JSON.stringify(body)); };
-const readBody = (req) => new Promise((resolve, reject) => { let b = ''; req.on('data', (d) => (b += d)); req.on('end', () => { try { resolve(b ? JSON.parse(b) : {}); } catch (e) { reject(e); } }); req.on('error', reject); });
+const readBody = (req, limit = Infinity) => new Promise((resolve, reject) => {
+  let bytes = 0;
+  const chunks = [];
+  req.on('data', chunk => {
+    bytes += chunk.length;
+    if (bytes <= limit) chunks.push(chunk);
+  });
+  req.on('end', () => {
+    if (bytes > limit) return reject(Object.assign(new Error('Hotel chat context is too large'), { status: 413 }));
+    try { resolve(bytes ? JSON.parse(Buffer.concat(chunks).toString('utf8')) : {}); }
+    catch { reject(Object.assign(new Error('Invalid JSON request'), { status: 400 })); }
+  });
+  req.on('error', reject);
+});
 
 const pageStarts=new Set();
 const server = http.createServer(async(req,res)=>{
  try{
-  const body=req.method==='POST'?await readBody(req):{};
+  const chat=req.url.split('?')[0]==='/chat';
+  const origin=req.headers.origin;
+  if(chat&&origin&&origin!==`http://localhost:${port}`&&origin!==`http://127.0.0.1:${port}`&&!/^chrome-extension:\/\/[a-p]{32}$/.test(origin)){
+    return send(res,403,{error:'Open TrueTrip chat from the extension or local demo.'});
+  }
+  const body=req.method==='POST'?await readBody(req,chat?512*1024:Infinity):{};
   return await withPageUsage(body.pageLoad,()=>handleRequest(req,res,body));
- }catch(e){send(res,500,{error:String(e.message??e)});}
+ }catch(e){send(res,e.status??500,{error:String(e.message??e)});}
 });
 async function handleRequest(req,res,body){
   const url = new URL(req.url, `http://${req.headers.host}`);
@@ -107,6 +126,15 @@ async function handleRequest(req,res,body){
       const hotels=adjusted.hotels;
       const pageCost=readUsage().pages.find(p=>p.id===currentPageUsage()?.id)??null;
       return send(res, 200, {hotels,parkingAverage:adjusted.parkingAverage,pageCost, notes: breakEvenNotes(hotels, body.settings ?? {}), rankedByTrueCost: sortByTrueCost(hotels).map((h) => h.id) });
+    }
+    if (req.method === 'POST' && url.pathname === '/chat') {
+      if (!body || !validHotelChat(body)) return send(res,400,{error:'Ask a question of up to 1,000 characters on a results page with hotels.'});
+      try { return send(res,200,await answerHotelChat(body)); }
+      catch (e) {
+        log(`hotel chat failed: ${e.message}`);
+        const missingKey=llmProvider()==='openai'&&!process.env.OPENAI_API_KEY;
+        return send(res,503,{error:missingKey?'Set OPENAI_API_KEY in the local TrueTrip .env file and restart the server.':'Could not get an answer right now. Try again.'});
+      }
     }
     send(res, 404, { error: 'not found' });
   } catch (e) {
